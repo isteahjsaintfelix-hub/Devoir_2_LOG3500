@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas Mondial Interactif</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>World Atlas</h1>
+    </header>
+
+    <main>
+        <!-- Seksyon Fòmilè : San okenn div anplis -->
+        <section class="search-section">
+            <form id="atlas-form" novalidate>
+                <label for="country-input">Rechercher un pays :</label>
+                <fieldset class="input-group">
+                    <input 
+                        type="text" 
+                        id="country-input" 
+                        placeholder="Ex: Haiti, Canada..." 
+                        autocomplete="off"
+                    >
+                    <button type="submit">Rechercher</button>
+                </fieldset>
+                <!-- Mesaj erè pou aksesibilite -->
+                <p id="error-message" class="error-text hidden" role="alert"></p>
+            </form>
+        </section>
+
+        <!-- Seksyon Endikatè Chajman -->
+        <p id="loading-indicator" class="loading hidden">Recherche du pays en cours...</p>
+
+        <!-- Seksyon Rezilta a : Nou itilize <article> dirèkteman -->
+        <section id="atlas-result" class="result-section hidden">
+            <article class="country-card">
+                <!-- Foto a dirèkteman, san div alantou l -->
+                <img id="country-flag" class="country-flag" src="" alt="">
+                
+                <section class="country-info">
+                    <h2 id="country-name"></h2>
+                    <hr>
+                    <ul>
+                        <li><strong>Capitale :</strong> <span id="country-capital"></span></li>
+                        <li><strong>Population :</strong> <span id="country-population"></span></li>
+                        <li><strong>Région :</strong> <span id="country-region"></span></li>
+                        <li><strong>Monnaie :</strong> <span id="country-currency"></span></li>
+                        <li><strong>Langues :</strong> <span id="country-languages"></span></li>
+                    </ul>
+                </section>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - ISTEAH | LOG3500 Devoir 2</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
