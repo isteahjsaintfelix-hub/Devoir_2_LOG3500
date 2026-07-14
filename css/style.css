@@ -1,6 +1,7 @@
 /* Variables de design */
 :root {
     --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
     --background-bg: #f8fafc;
     --card-bg: #ffffff;
     --text-main: #0f172a;
@@ -22,11 +23,12 @@ body {
     flex-direction: column;
 }
 
-header, footer {
+header,
+footer {
     text-align: center;
     padding: 1.5rem;
     background-color: #ffffff;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 main {
@@ -40,12 +42,18 @@ main {
     gap: 2rem;
 }
 
-/* Fòmilè ak Fieldset san border */
+.search-section {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+}
+
 .input-group {
     border: none;
     display: flex;
     gap: 0.5rem;
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
 }
 
 input {
@@ -54,6 +62,11 @@ input {
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     font-size: 1rem;
+}
+
+input:focus {
+    outline: 2px solid rgba(37, 99, 235, 0.2);
+    border-color: var(--primary-color);
 }
 
 input[aria-invalid="true"] {
@@ -69,15 +82,24 @@ button {
     border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+button:disabled {
+    opacity: 0.7;
+    cursor: wait;
 }
 
 .error-text {
     color: var(--error-color);
     font-size: 0.875rem;
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
 }
 
-/* Kat Peyi a (Article) */
 .country-card {
     background: var(--card-bg);
     border-radius: 16px;
@@ -94,7 +116,8 @@ button {
     width: 100%;
     height: auto;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
 }
 
 .country-info {
@@ -121,7 +144,6 @@ button {
     font-size: 1.1rem;
 }
 
-/* Lòt eta */
 .hidden {
     display: none !important;
 }
@@ -132,16 +154,17 @@ button {
     color: var(--primary-color);
 }
 
-/* Responsive Design */
 @media (max-width: 640px) {
     .country-card {
         flex-direction: column;
         text-align: center;
     }
+
     .input-group {
         flex-direction: column;
-        
+    }
 
+    button {
+        width: 100%;
     }
 }
-/* Kòmantè pou Git : Aktivasyon kòd CSS responsif la */
