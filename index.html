@@ -26,16 +26,13 @@
                     >
                     <button type="submit">Rechercher</button>
                 </fieldset>
-                <!-- Mesaj erè pou aksesibilite -->
-                <p id="error-message" class="error-text hidden" role="alert"></p>
+                <p id="error-message" class="error-text hidden" role="alert" aria-live="polite"></p>
             </form>
         </section>
 
-        <!-- Seksyon Endikatè Chajman -->
-        <p id="loading-indicator" class="loading hidden">Recherche du pays en cours...</p>
+        <p id="loading-indicator" class="loading hidden" role="status" aria-live="polite">Recherche du pays en cours...</p>
 
-        <!-- Seksyon Rezilta a : Nou itilize <article> dirèkteman -->
-        <section id="atlas-result" class="result-section hidden">
+        <section id="atlas-result" class="result-section hidden" aria-live="polite">
             <article class="country-card">
                 <!-- Foto a dirèkteman, san div alantou l -->
                 <img id="country-flag" class="country-flag" src="" alt="">
@@ -59,6 +56,7 @@
         <p>&copy; 2026 - ISTEAH | LOG3500 Devoir 2</p>
     </footer>
 
-    <script src="js/app.js"></script>
+    <script src="./js/countries-data.js?v=6"></script>
+    <script src="./js/app.js?v=10"></script>
 </body>
 </html>
